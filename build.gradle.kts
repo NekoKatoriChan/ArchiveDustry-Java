@@ -1,7 +1,6 @@
 import arc.files.*
 import arc.util.*
 import arc.util.serialization.*
-import ent.*
 import java.io.*
 
 buildscript{
@@ -20,7 +19,6 @@ buildscript{
 
 plugins{
     java
-    id("com.github.GlennFolker.EntityAnno") apply false
 }
 
 val arcVersion: String by project
@@ -68,8 +66,6 @@ allprojects{
     }
 
     dependencies{
-        // Downgrade Java 9+ syntax into being available in Java 8.
-        annotationProcessor(entity(":downgrader"))
     }
 
     repositories{
@@ -89,7 +85,8 @@ allprojects{
         // Use Java 17+ syntax, but target Java 8 bytecode version.
         sourceCompatibility = "17"
         options.apply{
-            release = 8
+            // Mindustry v160 is built for Java 17+; mod bytecode must match.
+            release = 17
             compilerArgs.add("-Xlint:-options")
 
             isIncremental = true
